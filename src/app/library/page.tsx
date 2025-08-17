@@ -9,7 +9,7 @@ import Link from 'next/link';
 export default function LibraryPage() {
   return (
     <div className="space-y-8">
-      <header>
+      <header className="text-center">
         <h1 className="text-4xl font-bold tracking-tight text-primary font-headline">Library</h1>
         <p className="text-muted-foreground mt-2 text-lg">Your personal collection of music.</p>
       </header>
