@@ -1,8 +1,9 @@
+
 import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { madeForYou, recentlyPlayed } from '@/lib/data';
-import { ListMusic, Music } from 'lucide-react';
+import { madeForYou, recentlyPlayed, recommendedAlbums, recommendedArtists, recommendedGenres } from '@/lib/data';
+import { ListMusic, Music, User, Tag } from 'lucide-react';
 import Link from 'next/link';
 
 export default function LibraryPage() {
@@ -16,8 +17,12 @@ export default function LibraryPage() {
       <Tabs defaultValue="playlists" className="space-y-4">
         <TabsList>
           <TabsTrigger value="playlists">Playlists</TabsTrigger>
+          <TabsTrigger value="albums">Albums</TabsTrigger>
+          <TabsTrigger value="artists">Artists</TabsTrigger>
+          <TabsTrigger value="genres">Genres</TabsTrigger>
           <TabsTrigger value="songs">Recently Played</TabsTrigger>
         </TabsList>
+
         <TabsContent value="playlists" className="space-y-4">
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
             {madeForYou.map((playlist) => (
@@ -40,6 +45,72 @@ export default function LibraryPage() {
             ))}
           </div>
         </TabsContent>
+
+        <TabsContent value="albums" className="space-y-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+                {recommendedAlbums.map((album) => (
+                    <div key={album.id} className="space-y-2 group">
+                        <div className="overflow-hidden rounded-lg aspect-square">
+                        <Image
+                            src={album.artUrl}
+                            alt={album.name}
+                            width={200}
+                            height={200}
+                            className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                            data-ai-hint="album cover music"
+                        />
+                        </div>
+                        <div>
+                        <h3 className="font-semibold text-sm truncate">{album.name}</h3>
+                        <p className="text-xs text-muted-foreground truncate">{album.artist}</p>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </TabsContent>
+
+        <TabsContent value="artists" className="space-y-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+                {recommendedArtists.map((artist) => (
+                    <div key={artist.id} className="space-y-2 group text-center">
+                        <div className="overflow-hidden rounded-full aspect-square w-full">
+                        <Image
+                            src={artist.artUrl}
+                            alt={artist.name}
+                            width={200}
+                            height={200}
+                            className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                            data-ai-hint="musician portrait"
+                        />
+                        </div>
+                        <div>
+                        <h3 className="font-semibold text-sm truncate">{artist.name}</h3>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </TabsContent>
+
+        <TabsContent value="genres" className="space-y-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+                {recommendedGenres.map((genre) => (
+                    <div key={genre.id} className="space-y-2 group relative">
+                        <div className="overflow-hidden rounded-lg aspect-video">
+                        <Image
+                            src={genre.artUrl}
+                            alt={genre.name}
+                            width={200}
+                            height={112}
+                            className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                            data-ai-hint="abstract music"
+                        />
+                        </div>
+                        <h3 className="font-semibold text-sm absolute bottom-2 left-2 text-white bg-black/50 px-2 py-1 rounded">{genre.name}</h3>
+                    </div>
+                ))}
+            </div>
+        </TabsContent>
+
         <TabsContent value="songs">
           <ul className="space-y-2">
             {recentlyPlayed.map((song) => (

@@ -1,3 +1,4 @@
+
 export type Song = {
   id: number;
   title: string;
@@ -20,6 +21,26 @@ export const madeForYou = [
   { id: 1, name: 'Chill Vibes Mix', description: 'Relax and unwind with these mellow tracks.', artUrl: 'https://placehold.co/400x400.png', },
   { id: 2, name: 'Focus Flow', description: 'Instrumental beats to help you concentrate.', artUrl: 'https://placehold.co/400x400.png', },
   { id: 3, name: 'Energy Boost', description: 'Upbeat anthems to get you moving.', artUrl: 'https://placehold.co/400x400.png', },
+];
+
+export const recommendedAlbums = [
+  { id: 1, name: 'Celestial Paths', artist: 'Orion\'s Belt', artUrl: 'https://placehold.co/400x400.png' },
+  { id: 2, name: 'Digital Dreams', artist: 'Glitch Garden', artUrl: 'https://placehold.co/400x400.png' },
+  { id: 3, name: 'Urban Folklore', artist: 'The Metro Bards', artUrl: 'https://placehold.co/400x400.png' },
+  { id: 4, name: 'Tidal Tales', artist: 'The Seaweeds', artUrl: 'https://placehold.co/400x400.png' },
+];
+
+export const recommendedArtists = [
+    { id: 1, name: 'Echo Collective', artUrl: 'https://placehold.co/400x400.png' },
+    { id: 2, name: 'Static Motion', artUrl: 'https://placehold.co/400x400.png' },
+    { id: 3, name: 'Chroma Keys', artUrl: 'https://placehold.co/400x400.png' },
+];
+
+export const recommendedGenres = [
+    { id: 1, name: 'Ambient Lo-fi', artUrl: 'https://placehold.co/400x400.png' },
+    { id: 2, name: 'Synthwave', artUrl: 'https://placehold.co/400x400.png' },
+    { id: 3, name: 'Indie Folk', artUrl: 'https://placehold.co/400x400.png' },
+    { id: 4, name: 'Future Funk', artUrl: 'https://placehold.co/400x400.png' },
 ];
 
 export const currentSong: Song = {
