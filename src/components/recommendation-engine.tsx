@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { getRecommendationsAction } from "@/lib/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,7 +26,7 @@ function SubmitButton() {
 }
 
 export function RecommendationEngine() {
-  const [state, formAction] = useFormState(getRecommendationsAction, initialState);
+  const [state, formAction] = useActionState(getRecommendationsAction, initialState);
 
   return (
     <div>

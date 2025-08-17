@@ -1,13 +1,13 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useEffect } from "react";
+import { useFormStatus } from "react-dom";
 import { generatePlaylistAction } from "@/lib/actions";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
 import { ListMusic, LoaderCircle, ServerCrash } from "lucide-react";
-import { useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 
 const initialState = {
@@ -50,7 +50,7 @@ function SparklesIcon(props: React.SVGProps<SVGSVGElement>) {
   }
 
 export function PlaylistGenerator() {
-  const [state, formAction] = useFormState(generatePlaylistAction, initialState);
+  const [state, formAction] = useActionState(generatePlaylistAction, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
