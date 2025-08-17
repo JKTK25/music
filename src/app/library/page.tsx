@@ -1,10 +1,12 @@
 
+
 import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { madeForYou, recentlyPlayed, recommendedAlbums, recommendedArtists, recommendedGenres } from '@/lib/data';
 import { ListMusic, Music, User, Tag } from 'lucide-react';
 import Link from 'next/link';
+import { FileUploader } from '@/components/file-uploader';
 
 export default function LibraryPage() {
   return (
@@ -21,6 +23,7 @@ export default function LibraryPage() {
           <TabsTrigger value="artists">Artists</TabsTrigger>
           <TabsTrigger value="genres">Genres</TabsTrigger>
           <TabsTrigger value="songs">Recently Played</TabsTrigger>
+          <TabsTrigger value="uploads">Upload</TabsTrigger>
         </TabsList>
 
         <TabsContent value="playlists" className="space-y-4">
@@ -136,6 +139,9 @@ export default function LibraryPage() {
               </li>
             ))}
           </ul>
+        </TabsContent>
+        <TabsContent value="uploads">
+          <FileUploader />
         </TabsContent>
       </Tabs>
     </div>
