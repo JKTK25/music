@@ -15,6 +15,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import {getTrendingMusic} from '@/ai/tools/music-tools';
 
 // Define the input schema
 const IntelligentMusicRecommendationsInputSchema = z.object({
@@ -61,7 +62,10 @@ const intelligentMusicRecommendationsPrompt = ai.definePrompt({
   name: 'intelligentMusicRecommendationsPrompt',
   input: {schema: IntelligentMusicRecommendationsInputSchema},
   output: {schema: IntelligentMusicRecommendationsOutputSchema},
+  tools: [getTrendingMusic],
   prompt: `You are an AI music expert. Based on the user's listening history, preferred genres, and current mood, you will suggest songs that they might enjoy.
+
+You have access to a tool to get the current trending music. Use it to provide up-to-date recommendations.
 
 User Listening History: {{{listeningHistory}}}
 User Preferred Genres: {{{preferredGenres}}}
